@@ -6,7 +6,7 @@ export class ConsoleLogger {
     this.data[key] = value
     return this
   }
-  log(...msg) {
+  _log(level, ...msg) {
     let data = { ...this.data }
     for (let m of msg) {
       if (m instanceof Error) {
@@ -22,7 +22,19 @@ export class ConsoleLogger {
         }
       }
     }
-    console.log(...msg, data)
+    console[level](...msg, data)
+  }
+  log(...msg) {
+    this._log('log', ...msg)
+  }
+  warn(...msg) {
+    this._log('warn', ...msg)
+  }
+  error(...msg) {
+    this._log('error', ...msg)
+  }
+  info(...msg) {
+    this._log('info', ...msg)
   }
   async flush() { }
 }
