@@ -17,8 +17,8 @@ if (c.env.BETTERSTACK) {
 
 logger.log("hello world!")
 logger.log({message: "hello!"})
-logger.log(err)
-logger.log("uh oh", err)
+logger.warn("this is a warning")
+logger.error("uh oh", err)
 logger.log("This is some data:", {name: "John Wick"})
 await logger.flush() // flush all messages in one batch
 ```
